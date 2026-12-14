@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-13",
+    "label": "13/12/2026",
+    "file": "data/2026-12-13.csv",
+    "meta": 150,
+    "dailyMult": 2,
+    "contribDiv": 100,
+    "ruleNote": "Regra atual: daily ×2 + contribuição ÷100 · meta 150"
+  },
+  {
     "id": "2026-12-06",
     "label": "06/12/2026",
     "file": "data/2026-12-06.csv",
