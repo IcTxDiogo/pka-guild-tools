@@ -10,6 +10,16 @@ python3 -m http.server 8000
 
 Abrir http://localhost:8000
 
+## Verificação pré-push
+
+```bash
+./scripts/check.sh
+```
+
+Roda a sintaxe ESM de todos os JS, os aceites de medalhas/dados e um
+health-check HTTP local (200 + content-type nos assets referenciados).
+Sem dependências novas.
+
 ## Deploy na Vercel
 
 1. Importar este repo na Vercel como projeto novo (framework: Other, sem build).

@@ -19,7 +19,8 @@ Sem build, sem backend. Deploy na Vercel (framework Other, push na `main` deploy
   (chave `pka-guild-tools:medals:v1`). Fetch só de `data/` e sprites
   `play.pokemonshowdown.com`.
 - Rodar via `python3 -m http.server` (módulos ES não abrem em `file://`).
-- Gates antes de commitar: `node --input-type=module --check` em cada JS
-  (nunca `node --check` puro); curl 200 + content-type nos assets; re-rodar
-  aceites de medalhas; rede só same-origin + sprites.
+- Gates antes de commitar: `./scripts/check.sh` — sintaxe ESM
+  (`node --input-type=module --check` em cada JS, nunca `node --check`
+  puro), servidor temporário com curl 200 + content-type nos assets
+  referenciados, aceites de medalhas e rede só same-origin + sprites.
 - Commits em pt-BR, formato `tipo(escopo): descrição`.
