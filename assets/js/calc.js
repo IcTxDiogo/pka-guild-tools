@@ -53,7 +53,8 @@ import { $, num, fmt } from "./lib.js";
     var base = parts.length >= 2
       ? parts.join(" + ") + " = " + fmt(total)
       : fmt(total);
-    phrase.textContent = base + " total " + (ok ? "✅" : "❌") + " (" + fmt(pct) + "% da meta)";
+    phrase.textContent = base + " total (" + fmt(pct) + "% da meta) · " +
+      (ok ? "meta batida" : "faltam " + fmt(CALC_META - total) + " pts");
   }
 
   ["daily", "contrib"].forEach(function (id) {

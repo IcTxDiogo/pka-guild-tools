@@ -7,11 +7,15 @@ Sem build, sem backend. Deploy na Vercel (framework Other, push na `main` deploy
 
 - `index.html`: shell (views + `<link>`/`<script type="module">`).
 - Cada aba tem seu CSS (`assets/css/<aba>.css`) e seu JS (`assets/js/<aba>.js`).
-- Compartilhados: `assets/css/base.css` e `assets/js/lib.js` (`$`, `num`, `fmt`, `esc`).
-- `assets/js/app.js`: tabela de rotas `TABS`. Nova aba = 1 entrada no `<nav>` +
-  1 `<div id="view...">` + par css/js + 1 rota em `TABS`.
+- Compartilhados: `assets/css/tokens.css` (cópia íntegra do DNA FSS Labs —
+  nunca editar local; o gate confere o sha256 canônico), `assets/css/base.css`
+  (fontes Geist/IBM Plex Mono self-hosted em `assets/fonts/` + base) e
+  `assets/js/lib.js` (`$`, `num`, `fmt`, `esc`).
+- `assets/js/app.js`: tabela de rotas `TABS` + toggle Light/Dark (`fss-theme`).
+  Nova aba = 1 entrada no `<nav>` + 1 `<div id="view...">` + par css/js + 1 rota em `TABS`.
 - `data/`: `weeks.json` + CSVs (`lvl,nome,daily,contrib,entrou`),
-  `pka_medals_catalog.json`, `skill-leitor-medalhas.md`.
+  `pka_medals_catalog.json`, `skill-leitor-medalhas.md` (skill interna de
+  agente), `prompt-medalhas.txt` (copy pública que o botão Copiar entrega).
 
 ## Regras
 

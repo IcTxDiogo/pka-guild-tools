@@ -2,13 +2,13 @@
     display: flex; gap: 12px; align-items: end; justify-content: space-between;
     flex-wrap: wrap; margin-bottom: 16px;
   }
-.week-head .note { font-size: .85rem; color: var(--muted); }
+.week-head .note { font-size: .85rem; color: var(--fss-fg-muted); }
 .aviso {
-    background: #f5c542;
-    color: #141414;
-    font-weight: 700;
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    font-weight: 600;
     font-size: .9rem;
-    border-radius: 8px;
+    border-radius: var(--fss-radius);
     padding: 10px 14px;
     margin-bottom: 16px;
   }
@@ -16,23 +16,24 @@
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 th, td { padding: 8px 10px; text-align: left; white-space: nowrap; }
 thead th {
-    background: #2f6b4f;
-    color: #fff;
+    background: var(--fss-signal);
+    color: var(--fss-bg);
+    font-family: var(--fss-font-mono);
     font-size: .78rem; text-transform: uppercase; letter-spacing: .04em;
-    position: sticky; top: 0;
   }
-tbody tr { border-top: 1px solid var(--border); }
-tbody tr:nth-child(even) { background: var(--card-2); }
+tbody tr { border-top: 1px solid var(--fss-border); }
+tbody tr:nth-child(even) { background: var(--fss-surface-2); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-td.pts { font-weight: 700; color: #fff; }
-td.pts.ok { background: #1e8fa8; }
-td.pts.mid { background: var(--orange); color: #141414; }
-td.pts.low { background: var(--red); color: #fff; }
-td.just { color: var(--muted); font-size: .85rem; }
-tr.kicked td.name { text-decoration: line-through; color: var(--muted); }
+td.pts { font-weight: 600; color: var(--fss-bg); }
+td.pts.ok { background: var(--fss-signal); }
+td.pts.mid { background: var(--warn-fill); color: #141414; }
+td.pts.low { background: var(--danger); }
+td.just { color: var(--fss-fg-muted); font-size: .85rem; }
+tr.kicked td.name { text-decoration: line-through; color: var(--fss-fg-muted); }
 tr.kicked { opacity: .85; }
-.kick { border-color: var(--red); }
-.kick h2 { color: var(--red); }
+.kick { border-color: var(--danger); }
+.kick h2 { color: var(--danger); }
 .kick ul { padding-left: 20px; font-size: .93rem; }
 .kick li { margin: 4px 0; }
-.kick .ok-note { color: var(--green); font-size: .93rem; }
+.ok-note { color: var(--fss-signal); font-size: .93rem; font-weight: 600; }
+.kick .ok-note { color: var(--fss-signal); }

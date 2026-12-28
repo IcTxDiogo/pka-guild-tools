@@ -36,6 +36,7 @@ done
 
 echo "== 2/3 aceites de medalhas, dados e rede =="
 CHECK_INVENTORY="$INVENTORY" node --input-type=module - <<'NODE'
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -52,9 +53,39 @@ const addRef = (ref) => {
 };
 
 const html = fs.readFileSync("index.html", "utf8");
-for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-  addRef(m[1]);
-  if (/^(https?:)?\/\//.test(m[1])) failures.push(`index.html: referência externa ${m[1]}`);
+// Externa só é falha quando carrega recurso (src/link de asset). Âncora <a>
+// (clique do usuário, ex.: assinatura FSS Labs) e <link rel="canonical"> são
+// metadados/navegação, não carregam nada nem enviam dado do navegador.
+for (const m of html.matchAll(/<([a-z]+)([^>]*)>/gi)) {
+  const hm = m[2].match(/(?:href|src)="([^"]+)"/);
+  if (!hm) continue;
+  addRef(hm[1]);
+  const tag = m[1].toLowerCase();
+  const isAnchor = tag === "a";
+  const isCanonical = tag === "link" && /rel="canonical"/.test(m[2]);
+  if (/^(https?:)?\/\//.test(hm[1]) && !isAnchor && !isCanonical) {
+    failures.push(`index.html: referência externa ${hm[1]}`);
+  }
+}
+
+// --- ratchets do DNA FSS Labs ---
+// tokens.css é cópia íntegra do canônico (skill fss-brand v1.0.0): hash fixo.
+const TOKENS_SHA256 = "49adf1ba9fc9c1b071993bbf6046a181eb3fa8f1b9f0ed2e56f7c373e040232f";
+const tokensPath = "assets/css/tokens.css";
+if (!fs.existsSync(tokensPath)) {
+  failures.push("assets/css/tokens.css ausente");
+} else {
+  const hash = crypto.createHash("sha256").update(fs.readFileSync(tokensPath)).digest("hex");
+  check(hash === TOKENS_SHA256, `assets/css/tokens.css: sha256 ${hash} != canônico FSS ${TOKENS_SHA256} (drift de cópia)`);
+}
+// Sem pill 99px e sem emoji funcional (✅/❌/☕) em HTML/CSS/JS da superfície.
+const scanFiles = ["index.html",
+  ...fs.readdirSync("assets/css").filter((x) => x.endsWith(".css")).map((x) => `assets/css/${x}`),
+  ...fs.readdirSync("assets/js").filter((x) => x.endsWith(".js")).map((x) => `assets/js/${x}`)];
+for (const f of scanFiles) {
+  const src = fs.readFileSync(f, "utf8");
+  check(!/border-radius:\s*99px/.test(src), `${f}: border-radius 99px (pill) proibido pelo DNA FSS`);
+  check(!/[✅❌☕]/.test(src), `${f}: emoji funcional (✅/❌/☕) proibido; use indicador limpo/texto`);
 }
 for (const ref of inventory) {
   if (ref !== "/") check(fs.existsSync("." + ref), `referência do index.html ausente no disco: ${ref}`);
@@ -225,6 +256,8 @@ expected_for() {
     *.csv) echo "text/csv" ;;
     *.png) echo "image/png" ;;
     *.ico) echo "image/" ;;
+    *.woff2) echo "font/woff2" ;;
+    *.txt) echo "text/plain" ;;
     *.md) echo "text/markdown text/plain" ;;
     *) echo "" ;;
   esac
@@ -248,5 +281,6 @@ done < "$INVENTORY"
 for f in "${js_files[@]}"; do check_path "/$f"; done
 shopt -s nullglob
 for f in assets/css/*.css; do check_path "/$f"; done
+for f in assets/fonts/*.woff2; do check_path "/$f"; done
 
 echo "OK: todos os gates passaram"

@@ -69,7 +69,7 @@ import { $, fmt, esc } from "./lib.js";
     } else {
       kickCard.hidden = true;
       noKickCard.hidden = false;
-      noKickText.textContent = "Ninguém entra na lista de kick nesta semana. ✅";
+      noKickText.textContent = "Ninguém entra na lista de kick nesta semana.";
     }
   }
 

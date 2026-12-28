@@ -93,8 +93,10 @@ as dos bônus selecionados), agrupadas por bônus.
   `pka-guild-tools:medals:v1`); nada é enviado a servidor. Botão "Limpar dados
   locais" apaga.
 - Dica: tem um print das medalhas? O botão "Copiar prompt do ChatGPT" copia o
-  prompt (`data/skill-leitor-medalhas.md`); mande no ChatGPT junto com o print
-  e ele devolve o texto no padrão para colar na caixa.
+  prompt público (`data/prompt-medalhas.txt`); mande no ChatGPT junto com o
+  print e ele devolve o texto no padrão para colar na caixa. O arquivo
+  `data/skill-leitor-medalhas.md` é a skill interna de agente e não é o que o
+  botão copia.
 - Catálogo estático em `data/pka_medals_catalog.json` (151 medalhas: bônus ▲,
   penalidade ▼ e as 5 lendárias sem penalidade).
 

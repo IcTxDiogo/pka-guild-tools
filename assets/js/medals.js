@@ -313,7 +313,7 @@ import { $, esc } from "./lib.js";
     }
     if (medalPromptCache !== null) { copyText(medalPromptCache); return; }
     medalCopyPrompt.textContent = "Carregando...";
-    fetch("data/skill-leitor-medalhas.md").then(function (res) {
+    fetch("data/prompt-medalhas.txt").then(function (res) {
       if (!res.ok) throw new Error("sem prompt");
       return res.text();
     }).then(function (t) { medalPromptCache = t; copyText(t); })

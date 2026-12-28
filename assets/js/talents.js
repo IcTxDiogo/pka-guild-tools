@@ -150,7 +150,7 @@ function talentRenderList() {
       "<label class=\"talent-check\"><input type=\"checkbox\" data-select " + (on ? "checked" : "") + "> " +
       "<span class=\"talent-title\">" + esc(tal.title) + "</span></label>" +
       "<span class=\"talent-progress" + (done ? " complete" : "") + "\">" +
-      (done ? "✅ " : "") + p.have + "/" + p.need +
+      (done ? "✓ " : "") + p.have + "/" + p.need +
       (talentTier === "all" ? " · " + esc(tier) : "") + "</span>" +
       "</div>" +
       "<ul class=\"talent-needs\">" + tal.needs.map(function (n) { return talentNeedHtml(tal, n); }).join("") + "</ul>" +
@@ -189,7 +189,7 @@ function talentRenderTotal() {
     talentTotalList.innerHTML = "";
     talentTotalSummary.hidden = true;
     talentTotalEmpty.hidden = false;
-    talentTotalEmpty.textContent = "Tudo completo! ✅ Nenhuma medalha faltando nos talentos selecionados.";
+    talentTotalEmpty.textContent = "Tudo completo — nenhuma medalha faltando nos talentos selecionados.";
     return;
   }
   talentTotalEmpty.hidden = true;

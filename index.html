@@ -1,14 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-fss="fss">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora da meta semanal</title>
-<meta name="description" content="Calcule seus pontos da semana e veja quanto falta pra meta.">
+<script>try{if(localStorage.getItem('fss-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<title>PKA Guild Tools — Calculadora, histórico, medalhas e talentos</title>
+<meta name="description" content="Calculadora da meta semanal, histórico e lista de kick, filtro de medalhas e talentos da guild PKA — tudo no navegador, sem servidor.">
+<link rel="canonical" href="https://pkatools.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="PKA Guild Tools">
+<meta property="og:title" content="PKA Guild Tools — Calculadora, histórico, medalhas e talentos">
+<meta property="og:description" content="Calculadora da meta semanal, histórico e lista de kick, filtro de medalhas e talentos da guild PKA — tudo no navegador, sem servidor.">
+<meta property="og:url" content="https://pkatools.com.br/">
+<meta property="og:image" content="https://pkatools.com.br/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PKA Guild Tools — Calculadora, histórico, medalhas e talentos">
+<meta name="twitter:description" content="Calculadora da meta semanal, histórico e lista de kick, filtro de medalhas e talentos da guild PKA — tudo no navegador, sem servidor.">
+<meta name="twitter:image" content="https://pkatools.com.br/icon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#101216">
+<meta id="meta-theme-color" name="theme-color" content="#fafbf9">
+<link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/calc.css">
 <link rel="stylesheet" href="assets/css/history.css">
@@ -19,8 +35,9 @@
 <div class="wrap" id="wrap">
 
   <header>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Alternar tema escuro">Tema claro</button>
     <img src="icon.png" alt="Mascote da guild" width="96" height="96">
-    <h1>Meta semanal</h1>
+    <h1>PKA Guild Tools</h1>
     <p id="subtitle">Coloque o que você fez na semana e veja quanto falta.</p>
   </header>
 
@@ -119,7 +136,7 @@
       <ul id="kickList"></ul>
     </section>
     <section class="card" id="noKickCard" hidden>
-      <p class="ok-note" id="noKickText" style="color:var(--green)">Ninguém entra na lista de kick nesta semana. ✅</p>
+      <p class="ok-note" id="noKickText">Ninguém entra na lista de kick nesta semana.</p>
     </section>
   </div>
 
@@ -146,7 +163,7 @@
       <h2>2. Cole o log</h2>
       <p class="medal-note" style="margin-top:0;margin-bottom:10px">Cole o log do jogo ou carregue o arquivo. Vale qualquer texto com <b>Dex #N</b> (ex: Você recebeu uma medalha (Dex #20)!).</p>
       <div class="medal-hint">
-        <p><b>Tem um print das medalhas?</b> Copie o prompt, mande no ChatGPT junto com o print — ele devolve o texto no padrão. Depois cole aqui e clique em Filtrar.</p>
+        <p><b>Tem print das medalhas?</b> Copie o prompt, envie ao ChatGPT com o print e cole a resposta aqui.</p>
         <button class="btn" id="medalCopyPrompt" type="button">Copiar prompt do ChatGPT</button>
       </div>
       <textarea id="medalLog" class="medal-log" placeholder="Channel saved at ...&#10;10:38 Você recebeu uma medalha (Dex #7)!&#10;10:38 Você recebeu uma medalha (Dex #20)!"></textarea>
@@ -194,7 +211,7 @@
 
     <section class="card">
       <h2>2. Quais talentos fazer? (marque e anote as medalhas já colocadas)</h2>
-      <p class="medal-note" style="margin-top:0;margin-bottom:10px">Marque o talento, depois clique na medalha ou no +/− para anotar quantas você já colocou (clicar na linha soma +1 e zera ao completar).</p>
+      <p class="medal-note" style="margin-top:0;margin-bottom:10px">Marque o talento e anote quantas medalhas já colocou: clique na linha ou em +/−.</p>
       <div class="talent-empty" id="talentEmpty" hidden>Carregando talentos…</div>
       <div class="talent-list" id="talentList"></div>
     </section>
@@ -216,7 +233,7 @@
   </div>
 
     <section class="card donate">
-      <h2>☕ Apoie o projeto</h2>
+      <h2>Apoie o projeto</h2>
       <p class="donate-text">O site é grátis e sempre vai ser. Se ele te ajuda, uma contribuição voluntária ajuda a manter o projeto no ar.</p>
       <div class="donate-row">
         <img src="assets/img/pix-qr.png" alt="QR Code Pix para apoiar o projeto" width="160" height="160">
@@ -229,7 +246,7 @@
       </div>
     </section>
 
-  <footer>Nada é enviado a servidor. A guia Medalhas guarda filtro e log só neste navegador.</footer>
+  <footer><span class="fss-node" aria-hidden="true"></span>Um produto <a href="https://fsslabs.com.br">FSS Labs</a> · França Soluções de Software</footer>
 
 </div>
 

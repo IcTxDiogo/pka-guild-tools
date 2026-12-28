@@ -1,0 +1,86 @@
+/*
+ * fss-brand — tokens.css v1.0.0
+ * FSS Labs (França Soluções de Software) — fonte única do sistema visual.
+ *
+ * status: canônico (dev-hub/system/harness/skills/fss-brand/tokens.css)
+ * cópia: cada repo consome uma cópia íntegra deste arquivo; o sha256 da
+ * cópia deve ser idêntico ao hash registrado na SKILL.md desta skill.
+ *   verificação: sha256sum tokens.css
+ * regra: NUNCA editar uma cópia local. Mudou aqui -> bumpar versão,
+ * recalcular o hash na SKILL.md e recopiar (atualização explícita).
+ *
+ * Contrato de tema (Q7=A):
+ *   - Light é o padrão (:root); Dark entra com data-theme="dark" no <html>,
+ *     aplicado por script síncrono inline no <head> antes da pintura
+ *     (anti-FOUC); a 1ª visita é sempre Light até o clique no toggle
+ *     (ignora prefers-color-scheme); preferência em localStorage por origem.
+ *   - Superfícies do ecossistema marcam-se com data-fss="<produto>"
+ *     (fss | bulletflow | cadence) para o acento por produto e para QA.
+ */
+
+:root {
+  /* Neutros mineral-esverdeados (o verde pertence à paleta) */
+  --fss-bg: #fafbf9;
+  --fss-surface: #ffffff;
+  --fss-surface-2: #f0f2ee;
+  --fss-border: #dce0da;
+  --fss-border-strong: #b8c0b6;
+
+  /* Texto */
+  --fss-fg: #151916;        /* 17,11:1 sobre --fss-bg */
+  --fss-fg-2: #3c443e;      /*  9,69:1 sobre --fss-bg */
+  --fss-fg-muted: #5b645d;  /*  5,91:1 sobre --fss-bg */
+
+  /* Verde-sinal FSS: ação, link, estado verificado — nunca decoração */
+  --fss-signal: #11683e;        /* 6,58:1 sobre --fss-bg; #fff sobre ele: 6,83:1 */
+  --fss-signal-hover: #0d5834;
+  --fss-signal-tint: #e7f4ec;   /* texto --fss-signal sobre ele: 6,04:1 */
+
+  /* Acento por produto (slot --fss-accent resolvido pelo wrapper) */
+  --fss-accent: var(--fss-signal);
+  --fss-accent-bulletflow: #5640b5;  /* 7,24:1 sobre --fss-bg */
+  --fss-accent-cadence: #036987;     /* 6,00:1 sobre --fss-bg */
+
+  /* Mídia dark (gameplay/prints) dentro de página Light: Stage Frame */
+  --fss-media-stage: #0b0f14;
+
+  /* Tipografia: fontes auto-hospedadas por repo (OFL); aqui só a pilha */
+  --fss-font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fss-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Forma e grade */
+  --fss-radius-sm: 4px;
+  --fss-radius: 8px;
+  --fss-wrap: 74rem;
+  --fss-space: 4px;  /* escala espacial base: múltiplos de 4px */
+}
+
+:root[data-theme="dark"] {
+  --fss-bg: #0c0e0d;
+  --fss-surface: #131715;
+  --fss-surface-2: #191f1c;
+  --fss-border: #252c28;
+  --fss-border-strong: #36403a;
+
+  --fss-fg: #ecefe9;        /* 16,68:1 sobre --fss-bg */
+  --fss-fg-2: #c2c9c0;      /* 11,45:1 sobre --fss-bg */
+  --fss-fg-muted: #8e978d;  /*  6,42:1 sobre --fss-bg */
+
+  --fss-signal: #6fd598;        /* 10,74:1 sobre --fss-bg; texto escuro sobre ele: 10,74:1 */
+  --fss-signal-hover: #8fe3ae;
+  --fss-signal-tint: #11231a;
+
+  /* Sem redeclaração de --fss-accent aqui: o var(--fss-signal) do :root
+     resolve para o signal Dark no mesmo elemento, e redeclarar com
+     especificidade (0,2,0) venceria [data-fss="<produto>"] (0,1,0),
+     apagando o acento por produto quando o wrapper é o <html>. */
+  --fss-accent-bulletflow: #9b87f5;  /* 6,62:1 sobre --fss-bg */
+  --fss-accent-cadence: #38bdf8;     /* 9,04:1 sobre --fss-bg (só sobre Dark!) */
+
+  --fss-media-stage: #0b0f14;  /* idêntico nos dois temas, por desenho */
+}
+
+/* Slot de acento por produto: o wrapper declara a superfície */
+[data-fss="bulletflow"] { --fss-accent: var(--fss-accent-bulletflow); }
+[data-fss="cadence"]    { --fss-accent: var(--fss-accent-cadence); }
+[data-fss="fss"]        { --fss-accent: var(--fss-signal); }
